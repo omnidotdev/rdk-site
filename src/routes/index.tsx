@@ -87,6 +87,7 @@ const modes = [
     title: "Vision Tracking",
     backend: "MediaPipe / ONNX",
     desc: "Track hands, faces, and bodies, and detect objects, straight from the camera feed.",
+    demo: "/vision/",
   },
 ];
 
@@ -251,7 +252,7 @@ function HomePage() {
         </div>
 
         <div className="border-t">
-          {modes.map(({ n, icon: Icon, title, backend, desc }) => (
+          {modes.map(({ n, icon: Icon, title, backend, desc, demo }) => (
             <div
               key={title}
               className="group -mx-4 grid grid-cols-[3rem_1fr] items-start gap-x-5 gap-y-2 rounded-lg border-b px-4 py-7 transition-colors hover:bg-primary/5 md:grid-cols-[4rem_1fr_12rem] md:items-center"
@@ -267,6 +268,17 @@ function HomePage() {
                   </h3>
                 </div>
                 <p className="mt-2 text-muted-foreground">{desc}</p>
+                {demo && (
+                  // a plain link so the demo loads as its own page, with the
+                  // camera and isolation headers it needs
+                  <a
+                    href={demo}
+                    className="mt-3 inline-flex items-center gap-1.5 font-medium text-primary text-sm hover:underline"
+                  >
+                    Try the live demo
+                    <ArrowRight className="size-4" />
+                  </a>
+                )}
               </div>
               <span className="col-start-2 font-mono text-muted-foreground text-sm md:col-start-3 md:text-right">
                 {backend}
