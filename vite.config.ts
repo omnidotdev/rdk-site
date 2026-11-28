@@ -29,6 +29,22 @@ const config = defineConfig(({ command }) => ({
             "Cache-Control": "public, max-age=0, must-revalidate",
           },
         },
+        // the vision demo (built in the Dockerfile) needs the camera, and
+        // cross-origin isolation so ONNX Runtime can use multithreaded wasm.
+        // `credentialless` keeps cross-origin model downloads working
+        "/vision/**": {
+          headers: {
+            "Permissions-Policy":
+              "geolocation=(), camera=(self), microphone=()",
+            "Cross-Origin-Opener-Policy": "same-origin",
+            "Cross-Origin-Embedder-Policy": "credentialless",
+          },
+        },
+        "/vision/assets/**": {
+          headers: {
+            "Cache-Control": "public, max-age=31536000, immutable",
+          },
+        },
       },
     }),
     viteTsConfigPaths({
