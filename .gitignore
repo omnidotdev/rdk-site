@@ -34,5 +34,5 @@ playwright/.cache
 src/generated/test-artifacts
 src/generated/test-report
 
-# vision demo, built into public/ by the Dockerfile
-public/vision
+# demos, built into public/ by the Dockerfile
+public/demo
