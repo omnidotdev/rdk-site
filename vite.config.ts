@@ -32,7 +32,7 @@ const config = defineConfig(({ command }) => ({
         // the vision demo (built in the Dockerfile) needs the camera, and
         // cross-origin isolation so ONNX Runtime can use multithreaded wasm.
         // `credentialless` keeps cross-origin model downloads working
-        "/vision/**": {
+        "/demo/vision/**": {
           headers: {
             "Permissions-Policy":
               "geolocation=(), camera=(self), microphone=()",
@@ -40,7 +40,7 @@ const config = defineConfig(({ command }) => ({
             "Cross-Origin-Embedder-Policy": "credentialless",
           },
         },
-        "/vision/assets/**": {
+        "/demo/vision/assets/**": {
           headers: {
             "Cache-Control": "public, max-age=31536000, immutable",
           },

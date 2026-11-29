@@ -87,7 +87,7 @@ const modes = [
     title: "Vision Tracking",
     backend: "MediaPipe / ONNX",
     desc: "Track hands, faces, and bodies, and detect objects, straight from the camera feed.",
-    demo: "/vision/",
+    demo: "/demo/vision/",
   },
 ];
 
