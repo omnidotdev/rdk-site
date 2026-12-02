@@ -8,9 +8,9 @@ import { BASE_URL } from "@/lib/config/env.config";
  * a changed image must get a new URL, and the hash does that automatically.
  * The unversioned `public/og.png` copy keeps serving links already shared
  */
-const DEFAULT_OG_IMAGE = BASE_URL
-  ? new URL(ogImage, BASE_URL).toString()
-  : ogImage;
+// fall back to the production origin so the URL stays absolute when the
+// build has no `VITE_BASE_URL`
+const DEFAULT_OG_IMAGE = new URL(ogImage, BASE_URL || app.url).toString();
 
 // TODO JSDoc
 interface Params {
