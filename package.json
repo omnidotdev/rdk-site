@@ -49,11 +49,11 @@
     "vite-plugin-mkcert": "^1.17.9"
   },
   "dependencies": {
-    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#372ebb2",
     "@ark-ui/react": "^5.30.0",
     "@icons-pack/react-simple-icons": "^13.8.0",
     "@monaco-editor/react": "^4.7.0",
     "@omnidotdev/garden": "latest",
+    "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.19.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@tailwindcss/vite": "^4.1.18",

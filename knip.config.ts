@@ -8,11 +8,7 @@ const knipConfig: KnipConfig = {
   entry: ["src/routes/**/*.{ts,tsx}", "src/router.tsx"],
   project: ["src/**/*.{ts,tsx,css}"],
   ignoreExportsUsedInFile: true,
-  ignore: [
-    "src/routeTree.gen.ts",
-    "src/components/ui/**",
-    "src/lib/config/env.config.ts",
-  ],
+  ignore: ["src/routeTree.gen.ts", "src/lib/config/env.config.ts"],
   ignoreDependencies: ["tailwindcss", "tw-animate-css"],
   tags: ["-knipignore"],
   rules: {
